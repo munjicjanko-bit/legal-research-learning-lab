@@ -10,6 +10,8 @@ Fifteen fictional decision exercises for legal research, citation checking, AI l
 | The Law Research Proposal Kit | [Three cases and a printable answer key](law-research-proposal-kit/README.md) | [Try the exercise](https://www.jankomunjic.com/law-research-proposal-kit) |
 | Check Every Citation · Class | [Three cases and a printable answer key](check-every-citation-class/README.md) | [Try the exercise](https://www.jankomunjic.com/check-every-citation-class) |
 
+[Browse all five free interactive exercises and printable worksheets](https://www.jankomunjic.com/legal-research-learning-lab) in the standalone Legal Research Learning Lab.
+
 ## Data and use
 
 Each folder has a two-page PDF, a Markdown exercise and three JSONL fixtures. Each row contains the product, ID, title, source record, question, three candidate answers, a preferred answer and rationale. For an AI exercise, pass only the record, question and options; exclude the answer and rationale. These fifteen illustrative cases are intentionally labeled and AI-assisted. They have not been calibrated as a human or model benchmark.
