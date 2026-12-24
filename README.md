@@ -1,5 +1,7 @@
 # Legal Research Learning Lab
 
+<p><img src="assets/check-every-citation-class.png" width="19%" alt="Check Every Citation cover"> <img src="assets/law-research-proposal-kit.png" width="19%" alt="The Law Research Proposal Kit cover"> <img src="assets/first-law-journal-article.png" width="19%" alt="Your First Law Journal Article cover"> <img src="assets/legal-ai-prompt-library.png" width="19%" alt="Legal AI Prompt Library cover"> <img src="assets/conference-abstract-workshop.png" width="19%" alt="The Conference Abstract Workshop cover"></p>
+
 Fifteen fictional decision exercises for legal research, citation checking, AI literacy and academic writing. Five independent free companions, three cases each. No real client files, student work or confidential documents.
 
 | Free companion | Open examples | Interactive exercise |
@@ -11,6 +13,20 @@ Fifteen fictional decision exercises for legal research, citation checking, AI l
 | Check Every Citation · Class | [Three cases and a printable answer key](check-every-citation-class/README.md) | [Try the exercise](https://www.jankomunjic.com/check-every-citation-class) |
 
 [Browse all five free interactive exercises and printable worksheets](https://www.jankomunjic.com/legal-research-learning-lab) in the standalone Legal Research Learning Lab.
+
+## Load the cases
+
+```python
+import json, pathlib
+
+for path in sorted(pathlib.Path(".").glob("*/cases.jsonl")):
+    for line in path.read_text(encoding="utf-8").splitlines():
+        case = json.loads(line)
+        prompt = {k: case[k] for k in ("record", "question", "option_a", "option_b", "option_c")}
+        # keep case["preferred"] and case["rationale"] for scoring only
+```
+
+`python scripts/validate_cases.py` checks that every folder holds three well-formed cases with a preferred answer among the three options. The same check runs on each push.
 
 ## Data and use
 
